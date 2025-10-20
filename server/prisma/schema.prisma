@@ -1,0 +1,64 @@
+// server/prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// GI-ILISDAN GIKAN SA SQLITE NGADTO SA POSTGRESQL
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL") 
+}
+
+model Patient {
+  id               Int            @id @default(autoincrement())
+  caseNumber       String         @unique
+  firstName        String
+  middleName       String?
+  lastName         String
+  birthDate        DateTime
+  sex              String
+  contactNumber    String?
+  addressWithPurok String
+  philhealthMember Boolean        @default(false)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  consultations    Consultation[]
+}
+
+model Consultation {
+  id               Int       @id @default(autoincrement())
+  consultationDate DateTime?
+  admissionTime    String?
+  visitStatus      String?
+  rr               String?
+  patientId        Int
+  patient          Patient   @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  bp               String?
+  hr               String?
+  temp             String?
+  wt               String?
+  ht               String?
+  lmp              DateTime?
+  aog              String?
+  edc              DateTime?
+  fht              String?
+  presentation     String?
+  gravida          Int?
+  para             Int?
+  abortion         Int?
+  livingChildren   Int?
+  isPrenatal       Boolean   @default(false)
+  isFamilyPlanning Boolean   @default(false)
+  isPostpartum     Boolean   @default(false)
+  diagnosis        String?
+  remarks          String?
+  nextVisitDate    DateTime?
+  deliveryDate     DateTime?
+  deliveryTime     String?
+  outcome          String?
+  dischargeDate    DateTime?
+  dischargeTime    String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
